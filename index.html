@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saffron — Fine Indian Dining</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #fdf6ec;
+      --deep: #1a0f00;
+      --saffron: #e8821a;
+      --gold: #c9943a;
+      --rust: #9c3e10;
+      --light: #fdf0dc;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 5%;
+      background: rgba(253, 246, 236, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(232,130,26,0.15);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--rust);
+      letter-spacing: 1px;
+    }
+    .nav-logo span { color: var(--saffron); font-style: italic; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--deep);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--saffron); }
+    .nav-cta {
+      background: var(--saffron);
+      color: #fff;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: background 0.3s;
+    }
+    .nav-cta:hover { background: var(--rust); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 5% 4rem;
+      gap: 3rem;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(232,130,26,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-text { animation: fadeUp 0.9s ease both; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--saffron);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+      border-left: 3px solid var(--saffron);
+      padding-left: 0.8rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.1;
+      color: var(--deep);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em { color: var(--saffron); font-style: italic; }
+    .hero p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #5a3a1a;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--saffron);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: background 0.3s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--rust); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--deep);
+      padding: 0.85rem 2rem;
+      border: 1.5px solid var(--deep);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: var(--deep); color: #fff; }
+
+    .hero-visual {
+      position: relative;
+      display: flex; justify-content: center; align-items: center;
+      animation: fadeIn 1.2s ease both;
+    }
+    .dish-card {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #c9943a 0%, #e8821a 50%, #9c3e10 100%);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(156,62,16,0.3);
+    }
+    .dish-card::before {
+      content: '🍛';
+      font-size: 9rem;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+    }
+    .dish-card-label {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      background: rgba(26,15,0,0.75);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+    .floating-badge {
+      position: absolute; top: -1rem; right: -1rem;
+      background: var(--deep);
+      color: var(--gold);
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.7rem;
+      text-align: center;
+      line-height: 1.3;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: spin 20s linear infinite;
+    }
+
+    /* STATS */
+    .stats {
+      background: var(--deep);
+      padding: 3.5rem 5%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    .stat-item { border-right: 1px solid rgba(255,255,255,0.1); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--saffron);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 0.3rem;
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 7rem 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .about-img {
+      aspect-ratio: 1;
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .about-img:nth-child(1) { background: linear-gradient(135deg, #e8821a, #c9943a); }
+    .about-img:nth-child(2) { background: linear-gradient(135deg, #9c3e10, #e8821a); margin-top: 2rem; }
+    .about-img:nth-child(3) { background: linear-gradient(135deg, #c9943a, #9c3e10); margin-top: -2rem; }
+    .about-img:nth-child(4) { background: linear-gradient(135deg, #e8821a, #9c3e10); }
+    .section-tag {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--saffron);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .about h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .about p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: #5a3a1a;
+      margin-bottom: 1.2rem;
+    }
+
+    /* MENU */
+    .menu-section {
+      padding: 7rem 5%;
+      background: var(--light);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 3rem);
+      margin-bottom: 1rem;
+    }
+    .section-header p {
+      color: #5a3a1a;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .menu-card {
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(156,62,16,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(156,62,16,0.15);
+    }
+    .menu-img {
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .menu-card:nth-child(1) .menu-img { background: linear-gradient(135deg, #e8821a, #f5a254); }
+    .menu-card:nth-child(2) .menu-img { background: linear-gradient(135deg, #9c3e10, #c9943a); }
+    .menu-card:nth-child(3) .menu-img { background: linear-gradient(135deg, #c9943a, #e8821a); }
+    .menu-card:nth-child(4) .menu-img { background: linear-gradient(135deg, #1a0f00, #9c3e10); }
+    .menu-card:nth-child(5) .menu-img { background: linear-gradient(135deg, #e8821a, #9c3e10); }
+    .menu-card:nth-child(6) .menu-img { background: linear-gradient(135deg, #c9943a, #1a0f00); }
+    .menu-info { padding: 1.5rem; }
+    .menu-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .menu-info p { font-size: 0.88rem; color: #7a5a3a; line-height: 1.6; margin-bottom: 1rem; }
+    .menu-footer {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--saffron);
+    }
+    .tag-spice {
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: rgba(232,130,26,0.1);
+      color: var(--saffron);
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      padding: 7rem 5%;
+      background: var(--deep);
+      color: #fff;
+    }
+    .testimonials .section-header h2 { color: #fff; }
+    .testimonials .section-header p { color: rgba(255,255,255,0.5); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+    .testi-card {
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 2rem;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.04);
+      transition: border-color 0.3s;
+    }
+    .testi-card:hover { border-color: var(--saffron); }
+    .stars { color: var(--saffron); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testi-text {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .testi-author {
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--saffron), var(--rust));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .author-name { font-weight: 500; font-size: 0.9rem; }
+    .author-loc { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+
+    /* RESERVATION */
+    .reservation {
+      padding: 7rem 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .reservation h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      margin-bottom: 1rem;
+    }
+    .reservation p { color: #5a3a1a; line-height: 1.8; margin-bottom: 2rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--deep);
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid rgba(26,15,0,0.15);
+      background: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--deep);
+      outline: none;
+      transition: border-color 0.3s;
+      border-radius: 2px;
+    }
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--saffron); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .reservation-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 2rem;
+    }
+    .info-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .info-icon {
+      width: 44px; height: 44px;
+      background: rgba(232,130,26,0.1);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .info-text h4 { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .info-text p { font-size: 0.85rem; color: #7a5a3a; line-height: 1.6; }
+
+    /* FOOTER */
+    footer {
+      background: var(--deep);
+      color: rgba(255,255,255,0.6);
+      padding: 3rem 5%;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .footer-brand .nav-logo { font-size: 1.8rem; display: block; margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.8; max-width: 260px; }
+    footer h4 {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 1.2rem;
+    }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 0.6rem; }
+    footer ul li a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.88rem;
+      transition: color 0.3s;
+    }
+    footer ul li a:hover { color: var(--saffron); }
+    .footer-bottom {
+      background: rgba(0,0,0,0.3);
+      text-align: center;
+      padding: 1.2rem 5%;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero, .about, .reservation { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .menu-grid, .testi-grid { grid-template-columns: 1fr 1fr; }
+      footer { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .menu-grid, .testi-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      footer { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><span>Saffron</span> Kitchen</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#reserve">Reserve</a></li>
+    </ul>
+    <a href="#reserve" class="nav-cta">Book a Table</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="hero-tag">Authentic Indian Cuisine</span>
+      <h1>A Journey of <em>Flavour</em> & Tradition</h1>
+      <p>Experience the rich tapestry of India's culinary heritage — crafted with generations-old recipes, hand-ground spices, and the warmth of genuine hospitality.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#reserve" class="btn-outline">Reserve a Table</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="dish-card">
+        <span class="dish-card-label">Chef's Special</span>
+      </div>
+      <div class="floating-badge">Since<br/>1998</div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat-item">
+      <span class="stat-num">25+</span>
+      <span class="stat-label">Years of Legacy</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">80+</span>
+      <span class="stat-label">Dishes on Menu</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">4.9★</span>
+      <span class="stat-label">Average Rating</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">50k+</span>
+      <span class="stat-label">Happy Guests</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-visual">
+      <div class="about-img">🫕</div>
+      <div class="about-img">🍢</div>
+      <div class="about-img">🥘</div>
+      <div class="about-img">🫙</div>
+    </div>
+    <div>
+      <p class="section-tag">Our Story</p>
+      <h2>Rooted in Tradition, Crafted with Passion</h2>
+      <p>Born in the kitchens of Chennai, Saffron Kitchen has been bringing the soul of Indian cooking to the table for over two decades. Every dish tells a story — of regions, seasons, and the families who perfected them.</p>
+      <p>Our chefs travel across India to source rare spices and master forgotten recipes, ensuring every bite transports you to the heart of a culture that celebrates food as life itself.</p>
+      <a href="#menu" class="btn-primary" style="margin-top:1rem;">Discover Our Menu</a>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <div class="section-header">
+      <p class="section-tag">What We Serve</p>
+      <h2>Our Signature Dishes</h2>
+      <p>Each dish is a celebration — prepared with fresh ingredients, aromatic spices, and a deep respect for culinary tradition.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-img">🍛</div>
+        <div class="menu-info">
+          <h3>Butter Chicken</h3>
+          <p>Tender chicken in a velvety tomato-cream sauce, slow-cooked with aromatic spices.</p>
+          <div class="menu-footer">
+            <span class="price">₹380</span>
+            <span class="tag-spice">Medium Spice</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img">🥩</div>
+        <div class="menu-info">
+          <h3>Rogan Josh</h3>
+          <p>A Kashmiri classic — slow-braised lamb with whole spices and a deep crimson gravy.</p>
+          <div class="menu-footer">
+            <span class="price">₹450</span>
+            <span class="tag-spice">Hot</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img">🫓</div>
+        <div class="menu-info">
+          <h3>Garlic Naan</h3>
+          <p>Hand-stretched flatbread baked in a tandoor, brushed with garlic butter and cilantro.</p>
+          <div class="menu-footer">
+            <span class="price">₹80</span>
+            <span class="tag-spice">Mild</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img">🍚</div>
+        <div class="menu-info">
+          <h3>Hyderabadi Biryani</h3>
+          <p>Fragrant basmati layered with spiced meat, saffron, and caramelised onions.</p>
+          <div class="menu-footer">
+            <span class="price">₹520</span>
+            <span class="tag-spice">Medium Spice</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img">🥗</div>
+        <div class="menu-info">
+          <h3>Paneer Tikka</h3>
+          <p>Cottage cheese marinated in spiced yoghurt, char-grilled in our clay tandoor.</p>
+          <div class="menu-footer">
+            <span class="price">₹320</span>
+            <span class="tag-spice">Vegetarian</span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-img">🍮</div>
+        <div class="menu-info">
+          <h3>Gulab Jamun</h3>
+          <p>Soft milk dumplings soaked in rose-scented sugar syrup, served warm.</p>
+          <div class="menu-footer">
+            <span class="price">₹160</span>
+            <span class="tag-spice">Dessert</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-header">
+      <p class="section-tag" style="color:var(--saffron)">Guest Reviews</p>
+      <h2>What Our Guests Say</h2>
+      <p>Real words from the people who matter most — our guests.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The Biryani took me straight back to Hyderabad. Absolutely unmatched. The ambience, the service, the food — everything was perfect."</p>
+        <div class="testi-author">
+          <div class="author-avatar">👨</div>
+          <div>
+            <div class="author-name">Aravind S.</div>
+            <div class="author-loc">Chennai, Tamil Nadu</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"We celebrated our anniversary here and it was magical. The Rogan Josh was out of this world. We'll be back every year!"</p>
+        <div class="testi-author">
+          <div class="author-avatar">👩</div>
+          <div>
+            <div class="author-name">Priya R.</div>
+            <div class="author-loc">Bengaluru, Karnataka</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Best Butter Chicken I've ever had outside Delhi. The freshness of spices is evident in every single bite. Highly recommend."</p>
+        <div class="testi-author">
+          <div class="author-avatar">👨</div>
+          <div>
+            <div class="author-name">Karthik M.</div>
+            <div class="author-loc">Coimbatore, Tamil Nadu</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section class="reservation" id="reserve">
+    <div>
+      <p class="section-tag">Book a Table</p>
+      <h2>Reserve Your Experience</h2>
+      <p>Join us for an unforgettable evening. We welcome families, couples, and corporate gatherings with equal warmth.</p>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" />
+        </div>
+        <div class="form-group">
+          <label>Time</label>
+          <input type="time" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Guests</label>
+          <select>
+            <option>1 Person</option>
+            <option>2 People</option>
+            <option>3–4 People</option>
+            <option>5–6 People</option>
+            <option>7+ People</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" />
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:0.5rem;">Confirm Reservation</button>
+    </div>
+    <div class="reservation-info">
+      <h3>Visit Us</h3>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div class="info-text">
+          <h4>Address</h4>
+          <p>42, Anna Salai, Nungambakkam,<br/>Chennai, Tamil Nadu 600006</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div class="info-text">
+          <h4>Opening Hours</h4>
+          <p>Monday – Sunday<br/>12:00 PM – 11:00 PM</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div class="info-text">
+          <h4>Phone</h4>
+          <p>+91 98765 43210<br/>+91 44 2345 6789</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉️</div>
+        <div class="info-text">
+          <h4>Email</h4>
+          <p>hello@saffronkitchen.in</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">
+      <span class="nav-logo"><span>Saffron</span> Kitchen</span>
+      <p>Bringing the soul of India's culinary traditions to your table since 1998. Every meal is a story. Every visit, a memory.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#reserve">Reservations</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Cuisine</h4>
+      <ul>
+        <li><a href="#">North Indian</a></li>
+        <li><a href="#">South Indian</a></li>
+        <li><a href="#">Tandoor Specials</a></li>
+        <li><a href="#">Desserts</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Zomato</a></li>
+        <li><a href="#">Swiggy</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    © 2024 Saffron Kitchen. All rights reserved. | Crafted with ❤️ in Chennai
+  </div>
+
+</body>
+</html>
